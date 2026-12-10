@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#EDE6DA" />
+  <title>毛孔清潔所 | Pore Clean 3-in-1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Global Top Header -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-back" class="icon-btn hidden" type="button" aria-label="Back">
+          <span class="btn-arrow">←</span>
+          <span id="txt-back">返回</span>
+        </button>
+        <div id="brand-chip" class="brand-chip">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span id="txt-brand-small">毛孔清潔所</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button id="btn-lang" class="lang-btn" type="button" aria-label="Switch language">中 / EN</button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: MAIN MENU ==================== -->
+    <main id="screen-menu" class="screen screen-menu">
+      <section class="poster-hero">
+        <p id="txt-hero-kicker" class="hero-kicker">DERM CLEANING STUDIO • 3-IN-1</p>
+        <h1 id="txt-hero-title" class="hero-title">毛孔清潔所</h1>
+        <p id="txt-hero-subtitle" class="hero-subtitle">溫和插畫風三合一解壓清潔體驗：鼻頭粉刺、深層耳垢、紅腫膿包，滑動旋轉 2.5D 視角、挑對工具精準清出。</p>
+      </section>
+
+      <section class="stage-grid" id="stage-cards" aria-label="Stage Selection">
+        <!-- Populated dynamically by app.js -->
+      </section>
+
+      <section class="guide-card" aria-labelledby="txt-guide-title">
+        <div class="guide-header">
+          <h2 id="txt-guide-title" class="section-title">玩法說明</h2>
+          <span id="txt-guide-tag" class="pill-tag">3 分鐘上手</span>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <div class="guide-icon" aria-hidden="true">👆</div>
+            <div>
+              <h3 id="txt-guide-1-title">點按擠壓・按住連擠</h3>
+              <p id="txt-guide-1-desc">短點目標中心拿「完美」連擊，或按住不放持續擠壓；依目標深淺需按壓 1–5 次。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon" aria-hidden="true">🧭</div>
+            <div>
+              <h3 id="txt-guide-2-title">2.5D 視角與縮放</h3>
+              <p id="txt-guide-2-desc">單指拖曳可傾斜立體皮膚視角（±18° 帶回彈），雙指捏合縮放（1×–2×）與平移，尋找角落暗處目標。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon" aria-hidden="true">🛠️</div>
+            <div>
+              <h3 id="txt-guide-3-title">隨機工具切換</h3>
+              <p id="txt-guide-3-desc">每關隨機提供最多 3 種專屬工具，各有速度、精準、傷害差異；隨時切換對付不同深淺目標。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon" aria-hidden="true">⚠️</div>
+            <div>
+              <h3 id="txt-guide-4-title">扣分與隱藏驚喜</h3>
+              <p id="txt-guide-4-desc">誤點健康皮膚會紅腫扣分並斷連擊；每關藏 1 隻隱藏小頭目，另有 18% 機率觸發 BOSS 關（工具 +30%）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 2: GAMEPLAY ==================== -->
+    <main id="screen-game" class="screen screen-game hidden">
+      <!-- HUD Strip -->
+      <section class="hud-panel">
+        <div class="hud-row hud-row-top">
+          <div class="hud-title-group">
+            <span id="hud-stage-name" class="hud-stage-name">擠粉刺</span>
+            <span id="hud-diff-badge" class="badge badge-neutral">普通</span>
+            <span id="hud-boss-badge" class="badge badge-boss hidden">👑 BOSS 關</span>
+          </div>
+          <div class="hud-actions">
+            <span id="hud-timer" class="hud-timer">00:00</span>
+            <button id="btn-finish" class="finish-btn" type="button">完成</button>
+          </div>
+        </div>
+
+        <div class="hud-row hud-row-stats">
+          <div class="hud-metric">
+            <span id="txt-hud-cleared-label" class="metric-label">已清</span>
+            <strong id="hud-progress-text" class="metric-value">0 / 12</strong>
+          </div>
+          <div class="hud-progress-track" aria-hidden="true">
+            <div id="hud-progress-fill" class="hud-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="hud-metric hud-metric-right">
+            <span id="txt-hud-score-label" class="metric-label">分數</span>
+            <strong id="hud-score" class="metric-value">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-row hud-row-sub">
+          <span id="hud-combo-pill" class="sub-pill">連擊 x0</span>
+          <span id="hud-hidden-pill" class="sub-pill sub-pill-mystery">🔍 隱藏小頭目：未發現</span>
+          <button id="btn-reset-view" class="mini-pill-btn hidden" type="button">重置視角</button>
+        </div>
+      </section>
+
+      <!-- Boss & Alert Overlays -->
+      <div id="boss-banner" class="boss-banner hidden" role="status" aria-live="polite">
+        <span class="boss-crown">👑</span>
+        <span id="txt-boss-banner">BOSS 關啟動！所有工具速度與精準 +30%</span>
+      </div>
+
+      <div id="warn-banner" class="warn-banner hidden" role="alert" aria-live="assertive">
+        <span class="warn-dot" aria-hidden="true"></span>
+        <span id="txt-warn-banner">小心！傷到皮膚了</span>
+      </div>
+
+      <div id="clear-hint-banner" class="clear-hint-banner hidden" role="status">
+        <span id="txt-clear-hint">一般目標已清完！可繼續尋找隱藏小頭目，或按「完成」結算。</span>
+      </div>
+
+      <!-- 2.5D Interactive Viewport -->
+      <section id="stage-viewport" class="stage-viewport" aria-label="Interactive Skin Stage">
+        <div id="stage-3d" class="stage-3d">
+          <canvas id="game-canvas" class="game-canvas"></canvas>
+        </div>
+        <div id="stage-gesture-hint" class="gesture-hint">拖曳傾斜 2.5D · 雙指縮放 · 點按/按住擠壓</div>
+      </section>
+
+      <!-- Tool Dock -->
+      <section class="tool-dock" aria-label="Tools">
+        <div class="tool-dock-header">
+          <span id="txt-tool-dock-title" class="tool-dock-title">清潔工具</span>
+          <span id="tool-boss-boost" class="boss-boost-tag hidden">BOSS 強化 +30%</span>
+        </div>
+        <div id="tool-list" class="tool-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 3: RESULTS POSTER ==================== -->
+    <main id="screen-result" class="screen screen-result hidden">
+      <article class="report-poster">
+        <div class="poster-top-meta">
+          <div class="poster-meta-left">
+            <span id="res-stage-badge" class="pill-tag">擠粉刺 • 普通</span>
+            <span id="res-boss-badge" class="badge badge-boss hidden">👑 BOSS 關</span>
+          </div>
+          <span id="res-date" class="poster-date">2026-12-10</span>
+        </div>
+
+        <div class="poster-hero-score">
+          <div class="poster-grade-wrap">
+            <span id="txt-res-grade-label" class="poster-small-label">綜合評級</span>
+            <div id="res-grade" class="poster-grade grade-S">S</div>
+          </div>
+          <div class="poster-total-wrap">
+            <span id="txt-res-total-label" class="poster-small-label">最終總分</span>
+            <div id="res-total-score" class="poster-big-score">9,420</div>
+            <p id="txt-res-grade-rule" class="grade-rule-note">S ≥ 9000 · A ≥ 7000 · B ≥ 4500 · C &lt; 4500</p>
+          </div>
+        </div>
+
+        <!-- Reference-Poster Big KPI Strip -->
+        <div class="poster-kpi-grid">
+          <div class="kpi-box">
+            <span id="txt-kpi-count" class="kpi-label">擠出總數</span>
+            <strong id="res-kpi-count" class="kpi-big">16 根</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-longest" class="kpi-label">最長的一根</span>
+            <strong id="res-kpi-longest" class="kpi-big">14.6 mm</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-time" class="kpi-label">花費時間</span>
+            <strong id="res-kpi-time" class="kpi-big">01:28</strong>
+          </div>
+        </div>
+
+        <!-- Hidden Mini-Boss Report -->
+        <div id="res-hidden-card" class="hidden-boss-report">
+          <div class="hidden-boss-icon" id="res-hidden-icon" aria-hidden="true">👑</div>
+          <div class="hidden-boss-body">
+            <strong id="res-hidden-title">隱藏小頭目：超大黑頭</strong>
+            <p id="res-hidden-desc">藏在左鼻翼深處——你找到了！</p>
+          </div>
+        </div>
+
+        <!-- 14+ Detailed Breakdown -->
+        <section class="breakdown-section">
+          <div class="section-head">
+            <h2 id="txt-res-breakdown-title" class="section-title">清潔戰報細項</h2>
+            <span id="txt-res-breakdown-sub" class="section-sub">共 14 項真實數據核算</span>
+          </div>
+          <ul id="res-breakdown-list" class="breakdown-list">
+            <!-- Populated dynamically by app.js -->
+          </ul>
+        </section>
+
+        <!-- Stage Top 5 Leaderboard -->
+        <section class="leaderboard-section">
+          <div class="section-head">
+            <h2 id="txt-res-lb-title" class="section-title">本關排行榜 Top 5</h2>
+            <span id="txt-res-lb-sub" class="section-sub">本機紀錄</span>
+          </div>
+          <ol id="res-lb-list" class="lb-list">
+            <!-- Populated dynamically by app.js -->
+          </ol>
+        </section>
+
+        <!-- Result Actions -->
+        <div class="result-actions">
+          <button id="btn-play-again" class="primary-btn" type="button">再玩一次（新關卡）</button>
+          <button id="btn-to-menu" class="secondary-btn" type="button">回主選單</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

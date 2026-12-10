@@ -1,0 +1,19 @@
+已完成「**毛孔清潔所｜Pore Clean 3-in-1**」靜態手機三合一擠壓遊戲的開發與驗證，所有檔案皆已實際寫入磁碟。
+
+### 已建立檔案一覽
+1. [index.html](file:///home/hatch/workspace/pop-clean-3in1/site/index.html)（232 行）：主選單（3 大關卡卡片＋玩法說明）、遊戲關卡 HUD／2.5D 畫布／工具列、海報風結算戰報與排行榜結構，含行動裝置 `viewport-fit=cover` 與右上角全域「中 / EN」切換按鈕。
+2. [styles.css](file:///home/hatch/workspace/pop-clean-3in1/site/styles.css)（1,176 行）：米色暖膚底（`#EDE6DA` / `#F2EBDF`）與深棕字色（`#3A2E26`）海報排版美學、手機直式 `390×844` 無橫向溢出、`touch-action`／`overscroll-behavior`、按鈕 `min-height: 44px` 與 `perspective: 900px` 2.5D 容器樣式。
+3. [app.js](file:///home/hatch/workspace/pop-clean-3in1/site/app.js)（2,775 行）：完整遊戲引擎與邏輯，包含：
+   - 完整 `I18N` 字典（`zh` / `en`）即時全介面重渲染。
+   - Canvas 2D 程式繪製三關插畫風皮膚（鼻頭粉刺／耳朵耳垢／臉頰下巴膿包）、主選單縮圖、擠壓變形、皮膚凹陷、噴濺粒子（上限 180）、彈出動畫、紅腫警告痕跡與 `navigator.vibrate` 震動回饋。
+   - 2.5D 單指拖曳傾斜（±18° 慣性與回彈）、雙指捏合縮放（`1.0×–2.0×`）與平移、精準 3D 逆投影座標換算，區分點按／按住連擠與拖曳／縮放手勢。
+   - 隨機難度（簡單／普通／困難）、18% 機率 `👑 BOSS 關`（工具速度與精準 `+30%` 強化標示）、每關 1 隻指定藏匿位置的隱藏小頭目。
+   - 三關專屬隨機工具（最多 3 種即時切換），速度／精準／傷害／範圍真實影響判定與扣分。
+   - 結算海報頁：S/A/B/C 評級、大數字 KPI、隱藏小頭目結果與藏匿位置、14 項真實數據細項戰報（Boss 關含第 15 項加成）與各關獨立 `popClean3in1_` `localStorage` Top 5 排行榜。
+4. [render.yaml](file:///home/hatch/workspace/pop-clean-3in1/render.yaml)（8 行）：Render 靜態站 Blueprint 設定（`name: pop-clean-3in1`、`staticPublishPath: site`）。
+5. [README.md](file:///home/hatch/workspace/pop-clean-3in1/README.md)（89 行）：繁體中文玩法、工具、評分規則與本地預覽／Render 部署說明。
+
+### 驗證結果
+- **語法檢查**：`node --check site/app.js` 通過，零語法錯誤。
+- **靜態與離線檢查**：`site/` 目錄下無任何外部 CDN 或 `http(s)://` 連結，`index.html` 正確引用 `styles.css` 與 `app.js`，無 `TODO` 佔位。
+- **DOM 與流程測試**：74 個 `getElementById` 參照全數對應 `index.html`；以 Node 模擬 DOM 跑通「主選單 → 語言切換 → 三關進入／點按／切工具／結算（驗證 14 項戰報與 `popClean3in1_*` 排行榜寫入）→ 再玩一次 → 返回主選單」，全程無錯誤。
