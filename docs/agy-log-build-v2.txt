@@ -1,0 +1,29 @@
+--- AGY run 1 (interrupted by runtime restart ~22:39): completed site/index.html (478 lines) and site/styles.css (1782 lines); site/app.js still v1; this log file was empty because tee output was lost in the restart. ---
+已完成 [site/app.js](file:///home/hatch/workspace/pop-clean-3in1/site/app.js) 的 v2 完整重寫，全面對齊現有 [site/index.html](file:///home/hatch/workspace/pop-clean-3in1/site/index.html) 與 [site/styles.css](file:///home/hatch/workspace/pop-clean-3in1/site/styles.css)，未更動任何其他檔案、零外部依賴。
+
+### 變更摘要
+- **修改檔案**：僅重寫 [site/app.js](file:///home/hatch/workspace/pop-clean-3in1/site/app.js)（共 5,401 行，IIFE + `'use strict'`，無任何 `TODO` / `FIXME`）。
+- **核心功能對接**：
+  - **全部 159 個 HTML ID 接線完畢**：主選單（密度選擇、三張動態關卡卡與 Top #1 成績）、遊戲頁（7 步驟指示與 `step-dots`、2.5D 轉動／清除模式切換、雙指縮放 1.0–2.0×、工具列、`phase-overlay`、`skincare-picker`）、結算頁（Before/After 特寫對照、8 項 KPI、隱藏小頭目報告、14 項以上分項戰報、Top 5 排行榜、PNG 成績卡匯出）、相簿頁（含 Lightbox 檢視／下載／刪除與最新 12 張上限）、設定頁（擬真度、顏色、大小、深度、硬度、皮膚粗糙度、工具難易度、WebAudio 合成音效開關）與全站繁中／英文即時切換。
+  - **按住拉拔狀態機**：明確實作 `idle → holding (400–1200ms) → pulling → extracted`，並依深度／硬度／蒸敷軟化程度動態計算冒出時間與拉斷閾值；單純短點（`<400ms` 無拖拉）不拔出、不計分並顯示提示；拉太快或偏離出射角度會斷裂（`brokenCount++`，目標留在原位變短、可重拔但分數打折且不計完整）。
+  - **七步驟與六大工具**：各模式（`pore`/`ear`/`pimple`）完整 7 步推進（熱敷軟化 → 擠／刮 → 吸引 → 鑷子 → 撕貼 → 濕紙巾 → 冰棉保養），六大工具各自獨立判定（棒按住拉、鑷子高精準完整 +40%、吸引器慢吸不斷裂、刮板慢滑有效太快無效、撕貼密合後快撕群拔並自動存相簿、濕紙巾擦拭收集殘留並自動存相簿）；第 7 步需選化妝水或面膜擦滿 100% 才能結算，第 2–6 步支援提前結算。
+  - **localStorage 相容**：完整沿用 `STORAGE_PREFIX='popClean3in1_'`、`popClean3in1_lang`、`popClean3in1_lb_{pore|ear|pimple}`（Top 5、score 降序／timeSec 升序、8 欄位齊全）、`popClean3in1_album`（最新 12 張）、`popClean3in1_settings`。
+
+### 驗證與自測結果
+- **`node --check site/app.js`**：通過（exit code 0，無語法錯誤）。
+- **Node 自動化自測結果**（以輕量 DOM / Canvas 2D / localStorage stub 掛載 [site/app.js](file:///home/hatch/workspace/pop-clean-3in1/site/app.js) 執行）：
+  - **DOM ID 交叉比對**：159 個 `getElementById` 與 [site/index.html](file:///home/hatch/workspace/pop-clean-3in1/site/index.html) 中 159 個節點 100% 吻合（0 缺失、0 漏接）。
+  - **主選單與三模式進關**：3 張關卡卡生成無誤、繁英切換與持久化正常；`normal` 密度生成 `pore` 111 / `ear` 40 / `pimple` 21，`dense` 密度生成 `pore` 209 / `ear` 84 / `pimple` 46，各關均含 1 個隱藏小頭目與 Before 特寫截圖。
+  - **按住拉拔狀態機**：
+    - 蒸敷 0% → 100% 軟化效果驗證：按住時間由 `687ms` 降至 `447ms`。
+    - 單純短點（180ms）不拔出、0 分、不計斷裂並彈出提示 toast。
+    - 按住至冒出（479ms）後沿出射箭頭穩拉：完整拔出（`intactCount=1`, `score=170`）。
+    - 拉太快（>2000 px/s）：斷裂（`brokenCount=1`, `9.9mm → 6.4mm`），留在原處可重拔但不加計完整數。
+    - 反向偏離角度拉拔：正確判定斷裂（`brokenCount=2`）。
+  - **七步驟與工具機制**：吸引器慢吸 3 顆不斷裂、鑷子夾拔 3 顆、刮板拒絕快速滑動（450 px/s）並於慢滑（80 px/s）成功刮出、撕貼等待密合後拒絕慢撕（100 px/s）並於快撕（360 px/s）群拔且自動寫入相簿第 1 張、濕紙巾擦滿並存相簿第 2 張、第 7 步保養未達 100% 封鎖結算按鈕，擦滿 100% 解鎖並順利產出 14 項戰報結算畫面。
+  - **排行榜／相簿／設定持久化**：寫入 7 筆測試紀錄至 `popClean3in1_lb_pimple`，正確按 score 降序／timeSec 升序僅保留前 5 筆且 8 欄位齊全；寫入 15 張相片至 `popClean3in1_album` 正確截斷僅留最新 12 張；設定滑桿硬度／深度 `1 → 5` 實測拉長按住時間 `592ms → 960ms` 並收緊拉斷速度閾值 `399 → 322`。
+
+### 已知限制
+- 自動化驗證為 Node VM + DOM/Canvas stub，未在此環境啟動無頭瀏覽器進行真實觸控手勢（雙指捏合）與 WebAudio 實際發聲測試；建議於手機瀏覽器（390×844）或桌面 DevTools 實測手感、音效與 PNG 成績卡下載。
+- 舊版 v1 若曾以 `popClean3in1_lb_zit` 儲存膿包排行榜，v2 依規格採用 `popClean3in1_lb_pimple` 分開存放，不覆寫舊鍵值。
+AGY_EXIT:0

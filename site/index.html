@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#EDE6DA" />
-  <title>毛孔清潔所 | Pore Clean 3-in-1</title>
+  <title>毛孔清潔所 v2 | Pore Clean 3-in-1</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
     <header class="top-bar">
       <div class="top-bar-left">
         <button id="btn-back" class="icon-btn hidden" type="button" aria-label="Back">
-          <span class="btn-arrow">←</span>
+          <span class="btn-arrow" aria-hidden="true">←</span>
           <span id="txt-back">返回</span>
         </button>
         <div id="brand-chip" class="brand-chip">
@@ -22,6 +22,13 @@
         </div>
       </div>
       <div class="top-bar-right">
+        <button id="btn-album-top" class="icon-btn compact-btn" type="button" aria-label="Album">
+          <span aria-hidden="true">🖼️</span>
+          <span id="album-count-badge" class="mini-count">0</span>
+        </button>
+        <button id="btn-settings-top" class="icon-btn compact-btn" type="button" aria-label="Settings">
+          <span aria-hidden="true">⚙️</span>
+        </button>
         <button id="btn-lang" class="lang-btn" type="button" aria-label="Switch language">中 / EN</button>
       </div>
     </header>
@@ -29,47 +36,81 @@
     <!-- ==================== SCREEN 1: MAIN MENU ==================== -->
     <main id="screen-menu" class="screen screen-menu">
       <section class="poster-hero">
-        <p id="txt-hero-kicker" class="hero-kicker">DERM CLEANING STUDIO • 3-IN-1</p>
+        <p id="txt-hero-kicker" class="hero-kicker">DERM CLEANING STUDIO • V2</p>
         <h1 id="txt-hero-title" class="hero-title">毛孔清潔所</h1>
-        <p id="txt-hero-subtitle" class="hero-subtitle">溫和插畫風三合一解壓清潔體驗：鼻頭粉刺、深層耳垢、紅腫膿包，滑動旋轉 2.5D 視角、挑對工具精準清出。</p>
+        <p id="txt-hero-subtitle" class="hero-subtitle">日系療癒三合一毛孔護理：熱敷軟化、按住拉拔、六大工具、收斂保養與成果相簿。</p>
       </section>
 
+      <!-- Density Selector -->
+      <section class="density-card" aria-labelledby="txt-density-label">
+        <div class="density-head">
+          <span id="txt-density-label" class="density-label">目標數量密度</span>
+          <span id="txt-density-desc" class="density-desc">一般（鼻 80–120 / 耳 40–60 / 膿 20–30）</span>
+        </div>
+        <div id="density-picker" class="segmented-group" role="radiogroup">
+          <button type="button" class="seg-btn" data-density="light">偏少</button>
+          <button type="button" class="seg-btn active" data-density="normal">一般</button>
+          <button type="button" class="seg-btn" data-density="heavy">多</button>
+          <button type="button" class="seg-btn" data-density="dense">密集</button>
+        </div>
+      </section>
+
+      <!-- Stage Cards -->
       <section class="stage-grid" id="stage-cards" aria-label="Stage Selection">
         <!-- Populated dynamically by app.js -->
       </section>
 
+      <!-- Quick Entry Row: Album & Settings -->
+      <section class="menu-quick-row">
+        <button id="btn-open-album" class="quick-entry-btn" type="button">
+          <span class="quick-icon" aria-hidden="true">📸</span>
+          <span class="quick-text">
+            <strong id="txt-menu-album">成果相簿</strong>
+            <small id="menu-album-badge">0 / 12 張</small>
+          </span>
+        </button>
+        <button id="btn-open-settings" class="quick-entry-btn" type="button">
+          <span class="quick-icon" aria-hidden="true">🎛️</span>
+          <span class="quick-text">
+            <strong id="txt-menu-settings">詳細設定</strong>
+            <small id="txt-menu-settings-sub">擬真度・硬度・音效</small>
+          </span>
+        </button>
+      </section>
+
+      <!-- How to Play Guide -->
       <section class="guide-card" aria-labelledby="txt-guide-title">
         <div class="guide-header">
           <h2 id="txt-guide-title" class="section-title">玩法說明</h2>
-          <span id="txt-guide-tag" class="pill-tag">3 分鐘上手</span>
+          <span id="txt-guide-tag" class="pill-tag">按住拉拔手感</span>
         </div>
         <div class="guide-grid">
           <div class="guide-item">
-            <div class="guide-icon" aria-hidden="true">👆</div>
+            <div class="guide-icon" aria-hidden="true">🤏</div>
             <div>
-              <h3 id="txt-guide-1-title">點按擠壓・按住連擠</h3>
-              <p id="txt-guide-1-desc">短點目標中心拿「完美」連擊，或按住不放持續擠壓；依目標深淺需按壓 1–5 次。</p>
+              <h3 id="txt-guide-1-title">按住冒出・順向拉拔</h3>
+              <p id="txt-guide-1-desc">按住目標 0.4–1.2 秒讓皮脂絲冒出，再順著箭頭方向穩定拉出；單點無效，拉太快或角度偏移會斷掉。</p>
             </div>
           </div>
           <div class="guide-item">
-            <div class="guide-icon" aria-hidden="true">🧭</div>
+            <div class="guide-icon" aria-hidden="true">🫧</div>
             <div>
-              <h3 id="txt-guide-2-title">2.5D 視角與縮放</h3>
-              <p id="txt-guide-2-desc">單指拖曳可傾斜立體皮膚視角（±18° 帶回彈），雙指捏合縮放（1×–2×）與平移，尋找角落暗處目標。</p>
+              <h3 id="txt-guide-2-title">完整七步驟護理</h3>
+              <p id="txt-guide-2-desc">熱敷軟化 → 擠／刮 → 吸引 → 鑷子夾拔 → 粉刺貼一口氣撕 → 濕紙巾擦拭 → 冰棉收斂保養，循序完成。</p>
             </div>
           </div>
           <div class="guide-item">
             <div class="guide-icon" aria-hidden="true">🛠️</div>
             <div>
-              <h3 id="txt-guide-3-title">隨機工具切換</h3>
-              <p id="txt-guide-3-desc">每關隨機提供最多 3 種專屬工具，各有速度、精準、傷害差異；隨時切換對付不同深淺目標。</p>
+              <h3 id="txt-guide-3-title">六大工具各有手感</h3>
+              <p id="txt-guide-3-desc">粉刺棒按住拉、鑷子高精準加分、吸引器慢吸不斷、刮板慢滑有效、粉刺貼快撕群拔、濕紙巾擦拭收集入相簿。</p>
             </div>
           </div>
           <div class="guide-item">
-            <div class="guide-icon" aria-hidden="true">⚠️</div>
+            <div class="guide-icon" aria-hidden="true">🔄</div>
             <div>
-              <h3 id="txt-guide-4-title">扣分與隱藏驚喜</h3>
-              <p id="txt-guide-4-desc">誤點健康皮膚會紅腫扣分並斷連擊；每關藏 1 隻隱藏小頭目，另有 18% 機率觸發 BOSS 關（工具 +30%）。</p>
+              <h3 id="txt-guide-4-title">2.5D 轉動與隱藏頭目</h3>
+              <p id="txt-guide-4-desc">切換「轉動臉」拖曳轉視角，雙指捏合縮放 1×–2×；每關藏 1 個隱藏小頭目，18% 觸發 BOSS 關（工具 +30%）。</p>
             </div>
           </div>
         </div>
@@ -78,24 +119,38 @@
 
     <!-- ==================== SCREEN 2: GAMEPLAY ==================== -->
     <main id="screen-game" class="screen screen-game hidden">
-      <!-- HUD Strip -->
+      <!-- HUD Panel -->
       <section class="hud-panel">
         <div class="hud-row hud-row-top">
           <div class="hud-title-group">
             <span id="hud-stage-name" class="hud-stage-name">擠粉刺</span>
-            <span id="hud-diff-badge" class="badge badge-neutral">普通</span>
-            <span id="hud-boss-badge" class="badge badge-boss hidden">👑 BOSS 關</span>
+            <span id="hud-density-badge" class="badge badge-neutral">一般</span>
+            <span id="hud-boss-badge" class="badge badge-boss hidden">👑 BOSS</span>
           </div>
           <div class="hud-actions">
             <span id="hud-timer" class="hud-timer">00:00</span>
-            <button id="btn-finish" class="finish-btn" type="button">完成</button>
+            <button id="btn-finish" class="finish-btn" type="button">提前結算</button>
+          </div>
+        </div>
+
+        <!-- 7-Step Progression Strip -->
+        <div class="step-strip">
+          <div class="step-strip-top">
+            <div class="step-title-wrap">
+              <span id="step-indicator-text" class="step-indicator-text">1/7 熱毛巾熱敷</span>
+              <span id="step-goal-text" class="step-goal-text">按住皮膚加熱至 50% 以上</span>
+            </div>
+            <button id="btn-next-step" class="next-step-btn" type="button" disabled>下一步 →</button>
+          </div>
+          <div id="step-dots" class="step-dots" aria-label="Step Progress">
+            <!-- 7 step pills rendered by app.js -->
           </div>
         </div>
 
         <div class="hud-row hud-row-stats">
           <div class="hud-metric">
-            <span id="txt-hud-cleared-label" class="metric-label">已清</span>
-            <strong id="hud-progress-text" class="metric-value">0 / 12</strong>
+            <span id="txt-hud-cleared-label" class="metric-label">已拔</span>
+            <strong id="hud-progress-text" class="metric-value">0 / 90</strong>
           </div>
           <div class="hud-progress-track" aria-hidden="true">
             <div id="hud-progress-fill" class="hud-progress-fill" style="width: 0%;"></div>
@@ -107,25 +162,30 @@
         </div>
 
         <div class="hud-row hud-row-sub">
+          <button id="btn-mode-toggle" class="mode-toggle-btn clean-mode" type="button">
+            <span id="mode-toggle-icon" aria-hidden="true">🎯</span>
+            <span id="txt-mode-toggle">清除模式</span>
+          </button>
           <span id="hud-combo-pill" class="sub-pill">連擊 x0</span>
-          <span id="hud-hidden-pill" class="sub-pill sub-pill-mystery">🔍 隱藏小頭目：未發現</span>
-          <button id="btn-reset-view" class="mini-pill-btn hidden" type="button">重置視角</button>
+          <span id="hud-broken-pill" class="sub-pill">斷裂 0</span>
+          <span id="hud-hidden-pill" class="sub-pill sub-pill-mystery">🔍 未發現</span>
+          <button id="btn-reset-view" class="mini-pill-btn hidden" type="button">重置</button>
         </div>
       </section>
 
-      <!-- Boss & Alert Overlays -->
+      <!-- Banners -->
       <div id="boss-banner" class="boss-banner hidden" role="status" aria-live="polite">
-        <span class="boss-crown">👑</span>
+        <span class="boss-crown" aria-hidden="true">👑</span>
         <span id="txt-boss-banner">BOSS 關啟動！所有工具速度與精準 +30%</span>
       </div>
 
       <div id="warn-banner" class="warn-banner hidden" role="alert" aria-live="assertive">
         <span class="warn-dot" aria-hidden="true"></span>
-        <span id="txt-warn-banner">小心！傷到皮膚了</span>
+        <span id="txt-warn-banner">小心！力道過重或傷到皮膚</span>
       </div>
 
-      <div id="clear-hint-banner" class="clear-hint-banner hidden" role="status">
-        <span id="txt-clear-hint">一般目標已清完！可繼續尋找隱藏小頭目，或按「完成」結算。</span>
+      <div id="step-toast" class="clear-hint-banner hidden" role="status">
+        <span id="txt-step-toast">本步驟完成！可繼續清理或點「下一步」前進。</span>
       </div>
 
       <!-- 2.5D Interactive Viewport -->
@@ -133,14 +193,38 @@
         <div id="stage-3d" class="stage-3d">
           <canvas id="game-canvas" class="game-canvas"></canvas>
         </div>
-        <div id="stage-gesture-hint" class="gesture-hint">拖曳傾斜 2.5D · 雙指縮放 · 點按/按住擠壓</div>
+
+        <!-- Contextual Phase Overlay (Steam / Strip / Wipe / Skincare) -->
+        <div id="phase-overlay" class="phase-overlay hidden">
+          <div class="phase-bar-head">
+            <span id="phase-bar-label">蒸敷程度</span>
+            <strong id="phase-bar-val">0%</strong>
+          </div>
+          <div class="phase-bar-track">
+            <div id="phase-bar-fill" class="phase-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Step 7 Skincare Selector Overlay -->
+        <div id="skincare-picker" class="skincare-picker hidden">
+          <span id="txt-care-prompt" class="care-prompt">選擇收斂保養方式：</span>
+          <div class="care-btn-row">
+            <button id="btn-care-toner" class="care-choice-btn active" type="button">💧 冰鎮化妝水</button>
+            <button id="btn-care-mask" class="care-choice-btn" type="button">🧖‍♀️ 收斂面膜</button>
+          </div>
+        </div>
+
+        <div id="stage-gesture-hint" class="gesture-hint">按住目標冒出後向外拉 · 雙指縮放</div>
       </section>
 
       <!-- Tool Dock -->
       <section class="tool-dock" aria-label="Tools">
         <div class="tool-dock-header">
-          <span id="txt-tool-dock-title" class="tool-dock-title">清潔工具</span>
-          <span id="tool-boss-boost" class="boss-boost-tag hidden">BOSS 強化 +30%</span>
+          <div class="tool-dock-left">
+            <span id="txt-tool-dock-title" class="tool-dock-title">清潔工具</span>
+            <span id="tool-boss-boost" class="boss-boost-tag hidden">BOSS +30%</span>
+          </div>
+          <span id="txt-tool-active-tip" class="tool-active-tip">按住冒出再拉</span>
         </div>
         <div id="tool-list" class="tool-list">
           <!-- Populated dynamically by app.js -->
@@ -153,7 +237,7 @@
       <article class="report-poster">
         <div class="poster-top-meta">
           <div class="poster-meta-left">
-            <span id="res-stage-badge" class="pill-tag">擠粉刺 • 普通</span>
+            <span id="res-stage-badge" class="pill-tag">擠粉刺 • 一般</span>
             <span id="res-boss-badge" class="badge badge-boss hidden">👑 BOSS 關</span>
           </div>
           <span id="res-date" class="poster-date">2026-12-10</span>
@@ -171,19 +255,56 @@
           </div>
         </div>
 
-        <!-- Reference-Poster Big KPI Strip -->
-        <div class="poster-kpi-grid">
+        <!-- Before / After Close-Up Comparison -->
+        <section class="ba-section">
+          <div class="section-head">
+            <h2 id="txt-ba-title" class="section-title">護理前後特寫對照</h2>
+          </div>
+          <div class="ba-grid">
+            <figure class="ba-box">
+              <img id="res-before-img" class="ba-img" alt="Before cleaning" />
+              <figcaption id="txt-ba-before" class="ba-cap">BEFORE 清潔前</figcaption>
+            </figure>
+            <figure class="ba-box">
+              <img id="res-after-img" class="ba-img" alt="After cleaning" />
+              <figcaption id="txt-ba-after" class="ba-cap">AFTER 清潔後</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Extended Reference KPI Grid -->
+        <div class="poster-kpi-grid kpi-4col">
           <div class="kpi-box">
-            <span id="txt-kpi-count" class="kpi-label">擠出總數</span>
-            <strong id="res-kpi-count" class="kpi-big">16 根</strong>
+            <span id="txt-kpi-count" class="kpi-label">擠出數</span>
+            <strong id="res-kpi-count" class="kpi-big">0 根</strong>
           </div>
           <div class="kpi-box">
-            <span id="txt-kpi-longest" class="kpi-label">最長的一根</span>
-            <strong id="res-kpi-longest" class="kpi-big">14.6 mm</strong>
+            <span id="txt-kpi-longest" class="kpi-label">最長一根</span>
+            <strong id="res-kpi-longest" class="kpi-big">0.0 mm</strong>
           </div>
           <div class="kpi-box">
-            <span id="txt-kpi-time" class="kpi-label">花費時間</span>
-            <strong id="res-kpi-time" class="kpi-big">01:28</strong>
+            <span id="txt-kpi-broken" class="kpi-label">斷掉數</span>
+            <strong id="res-kpi-broken" class="kpi-big">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-remaining" class="kpi-label">剩下數</span>
+            <strong id="res-kpi-remaining" class="kpi-big">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-time" class="kpi-label">耗時</span>
+            <strong id="res-kpi-time" class="kpi-big">00:00</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-steam" class="kpi-label">蒸敷程度</span>
+            <strong id="res-kpi-steam" class="kpi-big">100%</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-care" class="kpi-label">保養方式</span>
+            <strong id="res-kpi-care" class="kpi-big">化妝水</strong>
+          </div>
+          <div class="kpi-box">
+            <span id="txt-kpi-intact" class="kpi-label">完整拔出</span>
+            <strong id="res-kpi-intact" class="kpi-big">0%</strong>
           </div>
         </div>
 
@@ -194,6 +315,12 @@
             <strong id="res-hidden-title">隱藏小頭目：超大黑頭</strong>
             <p id="res-hidden-desc">藏在左鼻翼深處——你找到了！</p>
           </div>
+        </div>
+
+        <!-- Share Card & Album Actions -->
+        <div class="result-share-row">
+          <button id="btn-share-card" class="accent-btn" type="button">📤 下載可分享成績卡 (PNG)</button>
+          <button id="btn-res-album" class="secondary-btn" type="button">📸 查看成果相簿</button>
         </div>
 
         <!-- 14+ Detailed Breakdown -->
@@ -218,13 +345,132 @@
           </ol>
         </section>
 
-        <!-- Result Actions -->
+        <!-- Result Navigation Actions -->
         <div class="result-actions">
           <button id="btn-play-again" class="primary-btn" type="button">再玩一次（新關卡）</button>
           <button id="btn-to-menu" class="secondary-btn" type="button">回主選單</button>
         </div>
       </article>
     </main>
+
+    <!-- ==================== SCREEN 4: ALBUM ==================== -->
+    <main id="screen-album" class="screen screen-album hidden">
+      <section class="panel-card">
+        <div class="section-head">
+          <div>
+            <h2 id="txt-album-title" class="section-title">成果相簿</h2>
+            <p id="txt-album-sub" class="panel-sub">自動保存粉刺貼撕下與濕紙巾擦拭成果（本機最新 12 張）</p>
+          </div>
+          <button id="btn-album-clear" class="danger-pill-btn" type="button">清空</button>
+        </div>
+        <div id="album-grid" class="album-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+        <div id="album-empty" class="empty-state hidden">
+          <span class="empty-emoji" aria-hidden="true">🫧</span>
+          <p id="txt-album-empty">目前還沒有成果照片。在遊戲中使用「粉刺貼」或「濕紙巾」即可自動收藏！</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 5: SETTINGS ==================== -->
+    <main id="screen-settings" class="screen screen-settings hidden">
+      <section class="panel-card settings-card">
+        <div class="section-head">
+          <div>
+            <h2 id="txt-settings-title" class="section-title">詳細設定</h2>
+            <p id="txt-settings-sub" class="panel-sub">調整皮膚質感、粉刺特徵、工具手感與合成音效</p>
+          </div>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-item">
+            <div class="setting-head">
+              <label id="txt-set-realism" for="set-realism">擬真度</label>
+              <strong id="val-realism">3 / 5</strong>
+            </div>
+            <input id="set-realism" type="range" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-head">
+              <span id="txt-set-color">粉刺／分泌物顏色</span>
+            </div>
+            <div id="set-color-group" class="segmented-group">
+              <button type="button" class="seg-btn" data-color="pale">淺米白</button>
+              <button type="button" class="seg-btn active" data-color="natural">自然黃</button>
+              <button type="button" class="seg-btn" data-color="dark">深氧化</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-head">
+              <label id="txt-set-size" for="set-size">目標大小</label>
+              <strong id="val-size">1.0×</strong>
+            </div>
+            <input id="set-size" type="range" min="70" max="140" step="5" value="100" />
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-head">
+              <label id="txt-set-depth" for="set-depth">埋藏深度</label>
+              <strong id="val-depth">3 / 5</strong>
+            </div>
+            <input id="set-depth" type="range" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-head">
+              <label id="txt-set-hardness" for="set-hardness">目標硬度</label>
+              <strong id="val-hardness">3 / 5</strong>
+            </div>
+            <input id="set-hardness" type="range" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-head">
+              <label id="txt-set-roughness" for="set-roughness">皮膚粗糙度</label>
+              <strong id="val-roughness">3 / 5</strong>
+            </div>
+            <input id="set-roughness" type="range" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-head">
+              <span id="txt-set-tool-diff">工具判定難易度</span>
+            </div>
+            <div id="set-diff-group" class="segmented-group">
+              <button type="button" class="seg-btn" data-tooldiff="easy">寬鬆</button>
+              <button type="button" class="seg-btn active" data-tooldiff="normal">標準</button>
+              <button type="button" class="seg-btn" data-tooldiff="hard">擬真嚴格</button>
+            </div>
+          </div>
+
+          <div class="setting-item setting-row-toggle">
+            <span id="txt-set-sound">合成音效（WebAudio）</span>
+            <button id="btn-sound-toggle" class="toggle-pill on" type="button" aria-pressed="true">開啟</button>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-settings-done" class="primary-btn" type="button">套用並返回</button>
+          <button id="btn-settings-reset" class="secondary-btn" type="button">恢復預設值</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Album Photo Lightbox Modal -->
+    <div id="album-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <img id="album-modal-img" class="modal-img" alt="Snapshot preview" />
+        <p id="album-modal-caption" class="modal-caption"></p>
+        <div class="modal-actions">
+          <button id="btn-modal-download" class="primary-btn" type="button">下載圖片</button>
+          <button id="btn-modal-delete" class="danger-btn" type="button">刪除</button>
+          <button id="btn-modal-close" class="secondary-btn" type="button">關閉</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
